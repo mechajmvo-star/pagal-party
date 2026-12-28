@@ -37,7 +37,7 @@ jobs:
         run: godot --headless --editor --path . --quit
 
       - name: Install Android Build Template
-        run: godot --headless --editor --path . --install-android-build-template
+        run: godot --headless --editor --path . --install-android-build-template --quit
 
       - name: Build Android APK
         run: |
