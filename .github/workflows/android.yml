@@ -33,13 +33,23 @@ jobs:
         run: |
           sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "cmdline-tools;latest" "ndk;28.1.13356709" "cmake;3.10.2.4988404"
 
+      - name: Configure Godot Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "JAVA_HOME=$JAVA_HOME" >> $GITHUB_ENV
+          echo "Android SDK: $ANDROID_HOME"
+          echo "Java: $JAVA_HOME"
+          test -d "$ANDROID_HOME"
+          test -d "$JAVA_HOME"
+
       - name: Import project assets
         run: godot --headless --editor --path . --quit
 
       - name: Build Android APK
         run: |
           mkdir -p build
-          godot --headless --path . --export-debug "Android" build/pagal-party-debug.apk
+          godot --headless --path . --verbose --export-debug "Android" build/pagal-party-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
